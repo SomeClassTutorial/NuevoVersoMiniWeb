@@ -1,112 +1,196 @@
 <!doctype html>
-<html>
+<html lang="es">
     <head>
         <title>Un Nuevo Verso</title>
         <meta charset="UTF-8">
+        <!-- Essential for mobile devices (fixes the zoomed-out tiny text on iPhone) -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
         <style>
-            *{margin:0; padding:0;}
-            body{background-color:#AA837F; }
-            main{background-color: #FFBFB8; width: 1200px; margin: 0 auto; padding: 30px;}
-            header{margin-bottom: 50px; 
-                height: 260px;
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                background-color: #AA837F;
+                font-family: 'Raleway', sans-serif;
+            }
+
+            main {
+                background-color: #FFBFB8;
+                width: 100%;
+                max-width: 800px; /* Prevents it from stretching too wide on desktop */
+                margin: 0 auto;
+                padding: 20px;
+                min-height: 100vh;
+            }
+
+            header {
+                margin-bottom: 30px;
+                min-height: 220px;
                 background-image: url(headerBackTest.jpg);
-                url(var(--transparentImg)),20%;
+                background-size: cover;
+                background-position: center;
                 background-color: black;
-                padding: 30px;}
-            header p{color: #FFBFB8; font-family: 'Edu VIC WA NT Hand', cursive; font-size: .9rem;}
-            h1{color: #FFBFB8; 
-                font-family: 'Raleway'; 
-                font-weight: 600; 
-                font-size:3.4rem;
-                margin-bottom:10px;
-                margin-top: 150px;}
-            audio{margin-bottom: 50px;}
-            p{margin-bottom: 10px; font-family: 'Raleway', sans-serif; font-size: 1rem;}
-            p#firma{font-family: 'Edu VIC WA NT Hand', cirsive; font-size: .8rem;}
+                padding: 25px;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end; /* Keeps title nicely at the bottom */
+                border-radius: 12px;
+            }
+
+            header p {
+                color: #FFBFB8;
+                font-family: 'Edu VIC WA NT Hand', cursive;
+                font-size: 1.1rem;
+                margin-bottom: 0;
+            }
+
+            h1 {
+                color: #FFBFB8;
+                font-family: 'Raleway', sans-serif;
+                font-weight: 600;
+                font-size: clamp(2.2rem, 8vw, 3.4rem); /* Scales smoothly on phones */
+                margin-bottom: 8px;
+                line-height: 1.1;
+            }
+
+            /* Purple & Pink Audio Player Styling */
+            audio#rola {
+                width: 100%;
+                margin-bottom: 40px;
+                border-radius: 50px;
+                padding: 6px;
+                background: linear-gradient(135deg, #6a0dad, #ff69b4);
+                box-shadow: 0 4px 12px rgba(106, 13, 173, 0.3);
+            }
+
+            /* Tints the native browser controls to blend with purple/pink (works on iOS Safari & Chrome) */
+            audio#rola::-webkit-media-controls-panel {
+                background: linear-gradient(135deg, #7b1fa2, #f48fb1);
+            }
+
+            audio#rola::-webkit-media-controls-play-button,
+            audio#rola::-webkit-media-controls-mute-button {
+                filter: invert(1) hue-rotate(280deg);
+            }
+
+            /* Lyrics Section */
+            section#letra {
+                padding: 0 5px;
+            }
+
+            p {
+                margin-bottom: 18px;
+                font-family: 'Raleway', sans-serif;
+                font-size: 1.1rem;
+                line-height: 1.6;
+                color: #2b1816;
+            }
+
+            p#firma {
+                font-family: 'Edu VIC WA NT Hand', cursive;
+                font-size: 1rem;
+                margin-top: 30px;
+                padding-bottom: 20px;
+            }
+
+            /* Extra breathing room on larger screens (tablets/desktops) */
+            @media (min-width: 600px) {
+                main {
+                    padding: 40px;
+                }
+                header {
+                    min-height: 260px;
+                    padding: 35px;
+                }
+            }
         </style>
     </head>
     <body>
         <main>
-        <header>
-            <h1>Un Nuevo Verso</h1>
-            <p>Para Diana</p>
-        </header>
-        <audio id="rola" controls>
-            <source src="song/NuevoVerso.mp3" type="audio/mpeg" />
-            Tu navegador no soporta audio HTML.
-        </audio>
-        <section id="letra">
-            
-            <p>
-            Tú,<br>
-            Me das razones<br>
-            Para escribir<br>
-            Nuevas canciones</p>
+            <header>
+                <h1>Un Nuevo Verso</h1>
+                <p>Para Diana</p>
+            </header>
 
-             <p>       
-            Tú,<br>
-            Me das motivos<br>
-            Para escribir<br>
-            Más estribillos</p>
+            <audio id="rola" controls>
+                <source src="song/NuevoVerso.mp3" type="audio/mpeg" />
+                Tu navegador no soporta audio HTML.
+            </audio>
 
-              <p>      
-            Tú,<br>
-            Eres la razón<br>
-            Para escribir<br>
-            Esta canción</p>
+            <section id="letra">
+                <p>
+                Tú,<br>
+                Me das razones<br>
+                Para escribir<br>
+                Nuevas canciones</p>
 
-             <p>       
-            Que te canto a ti<br>
-            Que llegaste así<br>
-            Sin esta buscando<br>
-            Nada especial<br>
-            En mi</p>
+                <p>       
+                Tú,<br>
+                Me das motivos<br>
+                Para escribir<br>
+                Más estribillos</p>
 
-             <p>   
-            Yo,<br>
-            Voy a buscar<br>
-            En mi libreta<br>
-            Cómo explicar</p>
+                <p>      
+                Tú,<br>
+                Eres la razón<br>
+                Para escribir<br>
+                Esta canción</p>
 
-             <p>   
-            Yo,<br>
-            Quiero escribir<br>
-            Cuanto me gusta<br>
-            Que estes aquí</p>
+                <p>       
+                Que te canto a ti<br>
+                Que llegaste así<br>
+                Sin estar buscando<br>
+                Nada especial<br>
+                En mí</p>
 
-             <p>  
-            Tú,<br>
-            Eres la razón<br>
-            Para escribir<br>
-            Esta canción</p> 
+                <p>   
+                Yo,<br>
+                Voy a buscar<br>
+                En mi libreta<br>
+                Cómo explicar</p>
 
-             <p>   
-            Que te canto a  ti<br>
-            Que llegaste así<br>
-            Sin estar buscando<br>
-            Nada especial<br>
-            En mi</p>
+                <p>   
+                Yo,<br>
+                Quiero escribir<br>
+                Cuanto me gusta<br>
+                Que estés aquí</p>
 
-             <p>   
-            Que habla de tí<br>
-            Que te canto  y,<br>
-            Aunque quizás nadie <br>
-            Vaya a escucharme<br>
-            Fuera de aquí</p>
+                <p>  
+                Tú,<br>
+                Eres la razón<br>
+                Para escribir<br>
+                Esta canción</p> 
 
-             <p>   
-            Hoy,<br>
-            Quiero escribir<br>
-            Un nuevo verso<br>
-            Que entre sus rimas<br>
-            Pueda esconder<br>
-            Para tí un beso</p>
+                <p>   
+                Que te canto a ti<br>
+                Que llegaste así<br>
+                Sin estar buscando<br>
+                Nada especial<br>
+                En mí</p>
 
-            <p id="firma">por: EGA</p>
-        </section>
-    </main>
+                <p>   
+                Que habla de ti<br>
+                Que te canto y,<br>
+                Aunque quizás nadie<br>
+                Vaya a escucharme<br>
+                Fuera de aquí</p>
+
+                <p>   
+                Hoy,<br>
+                Quiero escribir<br>
+                Un nuevo verso<br>
+                Que entre sus rimas<br>
+                Pueda esconder<br>
+                Para ti un beso</p>
+
+                <p id="firma">por: EGA</p>
+            </section>
+        </main>
     </body>
 </html>
